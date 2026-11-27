@@ -1,5 +1,5 @@
 @if (!empty($notices))
-    <div @if ($isRefreshable) data-module-refresh-interval="{!! $refreshInterval !!}" data-module-id="{!! $ID !!}" @endif>
+    <div data-module-refresh-interval="{!! $refreshInterval !!}" data-module-id="{!! $ID !!}">
         @if (isset($hideTitle) && !$hideTitle && !empty($postTitle))
         @typography([
             'id' => 'mod-fire-danger-levels-' . $ID . '-label',
@@ -22,8 +22,8 @@
                         'text' => $notice['text'],
                         'size' => 'sm',
                     ],
-                    'classList' => [$usePreloader ? 'u-preloader' : ''],
-                    'attributeList' => ['aria-hidden' => $usePreloader ? 'true' : 'false'],
+                    'classList' => [!$isAjaxRequest ? 'u-preloader' : ''],
+                    'attributeList' => ['aria-hidden' => $isAjaxRequest ? 'false' : 'true'],
                     'icon' => [
                         'name' => $notice['iconName'],
                         'size' => 'md',
@@ -38,8 +38,8 @@
 
         @typography([
             "element" => "p",
-            "classList" => [$usePreloader ? 'u-preloader' : ''],
-            'attributeList' => ['aria-hidden' => $usePreloader ? 'true' : 'false']
+            "classList" => [!$isAjaxRequest ? 'u-preloader' : ''],
+            'attributeList' => ['aria-hidden' => $isAjaxRequest ? 'false' : 'true']
         ])
         {!! $dateTimeChangedLabel !!}
         @endtypography
