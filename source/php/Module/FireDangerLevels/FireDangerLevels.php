@@ -121,7 +121,11 @@ class FireDangerLevels extends \Modularity\Module
      */
     private function getNoticeAltColorFromLevel($level): bool
     {
-        return (string) $level === '3';
+        return (
+            [
+                '3' => true,
+            ][$level] ?? false
+        );
     }
 
     private function getIconNameFromLevel($level): string
