@@ -301,6 +301,10 @@ msgstr "Hoppsan; Vi fick ett oväntat svar från informationskällan. "
 msgid "Fire Danger Levels"
 msgstr "Brandrisknivåer"
 
+#: templates/fire-danger-levels.blade.php
+msgid "Enter the Alarm API URL to display fire danger levels."
+msgstr "Ange webbadressen till larm-API:et för att visa brandrisknivåer."
+
 #: source/php/Module/FireDangerLevels/FireDangerLevels.php:23
 msgid "Outputs a list of fire danger levels from Alarm API"
 msgstr "Matar ut en lista av brandrisknivåer från Alarm API:et"
