@@ -16,7 +16,6 @@ class FireDangerLevels extends \Modularity\Module
     public $isDeprecated = false;
     private $apiUrl = null;
     public $templateDir = APIALARMINTEGRATION_TEMPLATE_PATH;
-    public $isBlockCompatible = false;
 
     public function init()
     {
@@ -32,7 +31,18 @@ class FireDangerLevels extends \Modularity\Module
 
     public function data(): array
     {
-        $this->apiUrl = $this->getFields()['api_url'];
+        $this->apiUrl = trim((string) ($this->getFields()['api_url'] ?? ''));
+        if ($this->apiUrl === '') {
+            return [
+                'missingApiUrl' => true,
+                'notices' => [],
+                'lang' => (object) [
+                    'configurationTitle' => $this->nameSingular,
+                    'configurationMessage' => __('Enter the Alarm API URL to display fire danger levels.', 'api-alarm-integration'),
+                ],
+            ];
+        }
+
         $apiDateTimeChanged = $this->getDateTimeChanged();
         $dateTimeChanged = $this->formatApiDateTime($apiDateTimeChanged);
 

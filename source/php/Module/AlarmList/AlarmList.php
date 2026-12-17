@@ -16,7 +16,6 @@ class AlarmList extends \Modularity\Module
     public $isDeprecated = false;
     private $apiUrl = null;
     public $templateDir = APIALARMINTEGRATION_TEMPLATE_PATH;
-    public $isBlockCompatible = false;
 
     public function init()
     {

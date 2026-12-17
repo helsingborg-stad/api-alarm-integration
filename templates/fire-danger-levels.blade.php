@@ -43,4 +43,14 @@
         {!! $dateTimeChangedLabel !!}
         @endtypography
     </div>
+@elseif (!empty($missingApiUrl) && ($canEditModules ?? false))
+    @notice([
+        'type' => 'info',
+        'message' => [
+            'title' => $lang->configurationTitle,
+            'text' => $lang->configurationMessage,
+        ],
+        'icon' => ['name' => 'info'],
+    ])
+    @endnotice
 @endif
