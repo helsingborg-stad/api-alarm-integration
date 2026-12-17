@@ -43,12 +43,12 @@
         {!! $dateTimeChangedLabel !!}
         @endtypography
     </div>
-@elseif (!empty($missingApiUrl) && current_user_can('edit_modules'))
+@elseif (!empty($missingApiUrl) && ($canEditModules ?? false))
     @notice([
         'type' => 'info',
         'message' => [
-            'title' => __('Fire Danger Levels', 'api-alarm-integration'),
-            'text' => __('Enter the Alarm API URL to display fire danger levels.', 'api-alarm-integration'),
+            'title' => $lang->configurationTitle,
+            'text' => $lang->configurationMessage,
         ],
         'icon' => ['name' => 'info'],
     ])

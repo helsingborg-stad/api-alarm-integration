@@ -33,7 +33,14 @@ class FireDangerLevels extends \Modularity\Module
     {
         $this->apiUrl = trim((string) ($this->getFields()['api_url'] ?? ''));
         if ($this->apiUrl === '') {
-            return ['missingApiUrl' => true, 'notices' => []];
+            return [
+                'missingApiUrl' => true,
+                'notices' => [],
+                'lang' => (object) [
+                    'configurationTitle' => $this->nameSingular,
+                    'configurationMessage' => __('Enter the Alarm API URL to display fire danger levels.', 'api-alarm-integration'),
+                ],
+            ];
         }
 
         $apiDateTimeChanged = $this->getDateTimeChanged();
